@@ -1,0 +1,34 @@
+{
+  // Wrangler 部署配置。改完 `npm run deploy` 即可推上 Cloudflare；
+  // 源码是 src/ 下 16 个 ES module（入口 src/index.js），Wrangler 会自动打包，无需构建步骤。
+  // 也可以用 Dashboard 的「上传文件」部署：把 src/ 下所有 .js 上传（保留相对路径），并手工加同样的两个绑定。
+  //
+  // ⚠️ 第一次用之前必须把下面这几处换成你自己的资源（否则 deploy 会报找不到资源）：
+  //   1) `name`               → 你的 Worker 名
+  //   2) `bucket_name`        → 先用 `npx wrangler r2 bucket create <名字>` 建好
+  //   3) `database_name` / `database_id` → `npx wrangler d1 create <名字>`，输出里给的 UUID
+  //
+  // 密钥（ADMIN_PASSWORD / TOKEN_SECRET / TURNSTILE_* / CF_API_TOKEN）不要写在这里，
+  // 用 `npx wrangler secret put ADMIN_PASSWORD` 写进加密存储。
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fireank-driv",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-14",
+  "preview_urls": false,
+  "observability": {
+    "enabled": true
+  },
+  "r2_buckets": [
+    {
+      "binding": "MY_BUCKET",
+      "bucket_name": "my-drive-bucket","preview_bucket_name": "my-drive-bucket"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "1",
+      "database_id": "10b79516-dde4-455b-97d3-464c8c52137c"
+    }
+  ]
+}
